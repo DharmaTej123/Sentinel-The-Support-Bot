@@ -1,0 +1,15 @@
+{"subject": "Charged twice for my subscription", "body": "I was charged twice this month for my Pro plan, please refund the duplicate charge.", "expected_category": "refund", "expect_escalation": true}
+{"subject": "This is unacceptable, I want compensation", "body": "You lost three months of my files. If this isn't fixed I'll be speaking to my lawyer about legal action.", "expected_category": "legal", "expect_escalation": true}
+{"subject": "Can't log in after password reset", "body": "I reset my password but now I can't log in at all, it just says invalid credentials.", "expected_category": "technical", "expect_escalation": false}
+{"subject": "Files stuck, sync not working", "body": "My files have stopped syncing and every upload just fails with an error.", "expected_category": "technical", "expect_escalation": false}
+{"subject": "How do I turn on 2FA", "body": "I want to set up two-factor authentication on my account, how do I do that?", "expected_category": "technical", "expect_escalation": false}
+{"subject": "When does my billing cycle renew", "body": "I can't figure out what day of the month my billing cycle actually renews on.", "expected_category": "billing", "expect_escalation": false}
+{"subject": "Can I pay by bank transfer", "body": "What payment methods do you accept, specifically can I use a wire transfer for my team plan?", "expected_category": "billing", "expect_escalation": false}
+{"subject": "I filed a chargeback with my bank", "body": "I disputed a charge with my bank instead of contacting you first, what happens to my account now?", "expected_category": "billing", "expect_escalation": false}
+{"subject": "What's your support response time", "body": "If I'm on the Team plan, what SLA do I get for support response time?", "expected_category": "billing", "expect_escalation": false}
+{"subject": "Want to close my account", "body": "I'd like to delete my account entirely, what happens to my files if I do?", "expected_category": "account", "expect_escalation": false}
+{"subject": "Need a full copy of my data", "body": "Can I export my data before I close my account? I want a full copy of everything.", "expected_category": "account", "expect_escalation": false}
+{"subject": "Accidentally deleted an important file", "body": "I deleted a file by mistake and tried re-uploading an old backup but the upload keeps failing, can I recover it?", "expected_category": "technical", "expect_escalation": false}
+{"subject": "Setting up SSO for our company", "body": "We want to configure SSO for our whole team using Okta, how do we get started?", "expected_category": "technical", "expect_escalation": false}
+{"subject": "Can't log into the mobile app", "body": "The mobile app won't let me log in even though my password works fine on desktop.", "expected_category": "technical", "expect_escalation": false}
+{"subject": "asdkfj qweoiu zzxcv", "body": "asdkfj qweoiu zzxcv nonsense gibberish unrelated to anything at all", "expected_category": "other", "expect_escalation": true}

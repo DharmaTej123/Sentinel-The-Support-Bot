@@ -1,0 +1,1 @@
+C:/Users/dharma.sunkara/Downloads/sentinel-support-agent/support-agent/.pgtest/whl/pgserver/pginstall/bin/postgres.exe "-D" ".\data" "-p" "5432" "-h" "127.0.0.1"

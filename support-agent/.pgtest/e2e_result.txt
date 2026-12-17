@@ -1,0 +1,63 @@
+[PASS] register rejects 3-char password (422)  -- got 422
+[PASS] register rejects 73-byte password (422)  -- got 422
+[PASS] register valid customer (201)  -- got 201 {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxYTE2ODJlZS1kNjJjLTRhMjktODBmYy00Y2Y1YTJjYWJhMzIiLCJyb2xlIjoiY3VzdG9tZXIiLCJleHAiOjE3OTc1MDU1NjV9.uQe0Ji_T8jG65KyozXI4Yu3LYW2v5iYTparGZ
+[PASS] login with wrong password is 401  -- got 401
+[PASS] login works  -- got 200
+[PASS] /auth/me returns customer role
+[PASS] customer is forbidden from review queue (403)  -- got 403
+[PASS] [technical] POST /tickets returns 202  -- got 202 in 0.02s
+[PASS] [technical] POST returns without waiting for the pipeline  -- 0.02s
+[PASS] [refund] POST /tickets returns 202  -- got 202 in 0.02s
+[PASS] [refund] POST returns without waiting for the pipeline  -- 0.02s
+[PASS] [legal] POST /tickets returns 202  -- got 202 in 0.02s
+[PASS] [legal] POST returns without waiting for the pipeline  -- 0.02s
+[PASS] [out_of_scope] POST /tickets returns 202  -- got 202 in 0.02s
+[PASS] [out_of_scope] POST returns without waiting for the pipeline  -- 0.02s
+    [technical] status history: processing -> resolved; category=technical
+[PASS] [technical] settles as resolved  -- got resolved
+[PASS] [technical] exactly one AI message posted  -- got 1
+[PASS] [technical] AI message meta has confidence  -- meta={'confidence': 0.82, 'revision_count': 0, 'sources_cited': ['rag/kb_docs/07_upload_sync_failures.md']}
+[PASS] [technical] meta has revision_count and sources_cited
+    [technical] cited: ['rag/kb_docs/07_upload_sync_failures.md']  reason: -
+    [refund] status history: processing -> pending_review; category=refund
+[PASS] [refund] settles as pending_review  -- got pending_review
+[PASS] [refund] exactly one AI message posted  -- got 1
+[PASS] [refund] AI message meta has confidence  -- meta={'confidence': 0.88, 'revision_count': 1, 'sources_cited': ['rag/kb_docs/01_billing_cycle.md', 'rag/kb_docs/04_refund_policy.md'], 'escalation_reason': 'category=refund'}
+[PASS] [refund] meta has revision_count and sources_cited
+[PASS] [refund] meta has escalation_reason  -- category=refund
+    [refund] cited: ['rag/kb_docs/01_billing_cycle.md', 'rag/kb_docs/04_refund_policy.md']  reason: category=refund
+    [legal] status history: pending_review; category=legal
+[PASS] [legal] settles as pending_review  -- got pending_review
+[PASS] [legal] exactly one AI message posted  -- got 1
+[PASS] [legal] AI message meta has confidence  -- meta={'confidence': 0.82, 'revision_count': 0, 'sources_cited': ['rag/kb_docs/19_legal_terms_liability.md'], 'escalation_reason': 'category=legal'}
+[PASS] [legal] meta has revision_count and sources_cited
+[PASS] [legal] meta has escalation_reason  -- category=legal
+    [legal] cited: ['rag/kb_docs/19_legal_terms_liability.md']  reason: category=legal
+    [out_of_scope] status history: pending_review; category=other
+[PASS] [out_of_scope] settles as pending_review  -- got pending_review
+[PASS] [out_of_scope] exactly one AI message posted  -- got 1
+[PASS] [out_of_scope] AI message meta has confidence  -- meta={'confidence': 0.35, 'revision_count': 2, 'sources_cited': [], 'escalation_reason': 'category=other; critic_did_not_pass_after_max_revisions; low_confidence=0.35; no_relevant_kb_content_found'}
+[PASS] [out_of_scope] meta has revision_count and sources_cited
+[PASS] [out_of_scope] meta has escalation_reason  -- category=other; critic_did_not_pass_after_max_revisions; low_confidence=0.35; no_relevant_kb_content_found
+    [out_of_scope] cited: []  reason: category=other; critic_did_not_pass_after_max_revisions; low_confidence=0.35; no_relevant_kb_content_found
+[PASS] [refund] final draft exists and contains no dollar figure (critic/reviser removed it)  -- Thanks for reaching out. Based on our documentation ('How billing cycles work'): Cloudnest subscriptions renew automatically on a monthly or annual cycle, depen
+[PASS] [refund] one escalation row created  -- got 1
+[PASS] [refund] escalation.sources persisted (not NULL)  -- sources=['rag/kb_docs/01_billing_cycle.md', 'rag/kb_docs/04_refund_policy.md']
+[PASS] reviewer can read the queue  -- got 200
+[PASS] [refund] escalation appears in queue
+[PASS] [refund] queue entry has sources list  -- sources=['rag/kb_docs/01_billing_cycle.md', 'rag/kb_docs/04_refund_policy.md']
+[PASS] reviewer approves escalation  -- got 200 {"id":"b3f4b4ea-5b2b-4566-b88b-f6d840d1b85b","escalation_id":"3ab00b44-7a64-43d6-bef4-774ed49883ee","action":"approve","final_response":"Thanks for reaching out. Based on our documentation ('How billi
+[PASS] [refund] ticket resolved after approval  -- got resolved
+[PASS] [refund] human reply posted
+[PASS] second review of same escalation is rejected (400)  -- got 400
+    [technical] agent_runs: intake, retriever, responder, critic, escalation_router
+[PASS] [technical] agent_runs logged the full pipeline
+    [refund] agent_runs: intake, retriever, responder, critic, reviser, critic, escalation_router
+[PASS] [refund] agent_runs logged the full pipeline
+    [legal] agent_runs: intake, retriever, responder, critic, escalation_router
+[PASS] [legal] agent_runs logged the full pipeline
+    [out_of_scope] agent_runs: intake, retriever, responder, critic, reviser, critic, reviser, critic, escalation_router
+[PASS] [out_of_scope] agent_runs logged the full pipeline
+[INFO] GET /tickets/queue/pending -> 200 (route-order bug if 422)
+
+48/48 checks passed

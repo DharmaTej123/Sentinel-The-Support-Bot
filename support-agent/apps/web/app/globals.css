@@ -1,0 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #14171c;
+  --panel: #1b1f27;
+  --panel-raised: #232834;
+  --border: #2b3140;
+  --text-primary: #edeef1;
+  --text-muted: #8b909c;
+  --text-faint: #5a606e;
+  --accent-teal: #4fd1c5;
+  --accent-amber: #e8a33d;
+  --accent-red: #e0654d;
+  --accent-green: #6cc290;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent-teal); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+.input {
+  width: 100%;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.input:focus { border-color: var(--accent-teal); }
+.input::placeholder { color: var(--text-faint); }
